@@ -38,6 +38,7 @@ export default function SupplierModal({
   const [form] = Form.useForm();
   const [groups, setGroups] = useState([]);
   const [materials, setMaterials] = useState([]);
+  
 
   useEffect(() => {
     if (open) {
@@ -50,7 +51,7 @@ export default function SupplierModal({
 
     async function loadGroups() {
         try {
-            const res = await api.get("/master/groups");
+            const res = await api.get("/parent/groups");
             setGroups(res.data.data);
         } catch (err) {
             console.log(err);
@@ -59,7 +60,7 @@ export default function SupplierModal({
 
     async function loadMaterials() {
         try {
-            const res = await api.get("/master/materials");
+            const res = await api.get("/parent/materials");
             setMaterials(res.data.data);
         } catch (err) {
             console.log(err);
@@ -132,7 +133,7 @@ export default function SupplierModal({
       open={open}
       onCancel={onClose}
       width={1100}
-      destroyOnClose
+      destroyOnHidden
       footer={[
         <Button key="cancel" onClick={onClose}>
           Cancel
